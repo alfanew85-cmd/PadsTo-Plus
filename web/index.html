@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pads To Plus | Mengubah Limbah Sanitasi Menjadi Nutrisi Bumi</title>
+    <meta name="description" content="PADS-TO-PLUS mengembangkan ekosistem pengelolaan limbah sanitasi berbasis IoT dan circular economy untuk menciptakan dampak lingkungan dan pertanian yang lebih berkelanjutan.">
+    
+    <!-- Open Graph Metadata -->
+    <meta property="og:title" content="Pads To Plus | Mengubah Limbah Sanitasi Menjadi Nutrisi Bumi">
+    <meta property="og:description" content="Platform circular economy yang menggabungkan Smart Bin berbasis IoT, pengolahan limbah sanitasi, dan pemulihan tanah melalui pupuk organik Re-Bloom.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-dark: #07130F;
+            --bg-darker: #040A08;
+            --primary: #146B3A;
+            --emerald: #20A45A;
+            --accent: #8BC34A;
+            --text-main: #F5F7F5;
+            --text-sec: #AAB8B0;
+            --glass-bg: rgba(255, 255, 255, 0.02);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-sm: 8px;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+        }
+
+        body { overflow-x: hidden; line-height: 1.6; }
+
+        /* Typography */
+        h1, h2, h3, h4 { font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+        .text-gradient {
+            background: linear-gradient(135deg, var(--emerald), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Utilities */
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+        .badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 8px 16px; background: rgba(32, 164, 90, 0.1);
+            border: 1px solid rgba(32, 164, 90, 0.2); border-radius: 100px;
+            font-size: 0.85rem; font-weight: 600; color: var(--accent);
+            text-transform: uppercase; letter-spacing: 0.05em;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+            padding: 16px 32px; font-size: 1rem; font-weight: 600;
+            border-radius: 100px; cursor: pointer; transition: var(--transition);
+            text-decoration: none; border: none;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--emerald));
+            color: white; box-shadow: 0 8px 24px rgba(20, 107, 58, 0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px); box-shadow: 0 12px 32px rgba(32, 164, 90, 0.4);
+        }
+        .btn-secondary {
+            background: var(--glass-bg); color: var(--text-main);
+            border: 1px solid var(--glass-border);
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border); border-radius: var(--radius-lg);
+            padding: 40px; transition: var(--transition);
+        }
+        .glass-card:hover {
+            border-color: rgba(32, 164, 90, 0.3); background: rgba(255, 255, 255, 0.03);
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 24px 0; transition: var(--transition);
+        }
+        .navbar.scrolled {
+            padding: 16px 0; background: rgba(7, 19, 15, 0.8);
+            backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .nav-logo img { height: 40px; width: auto; border-radius: 8px; }
+        .nav-logo span { font-weight: 800; font-size: 1.25rem; color: var(--text-main); letter-spacing: -0.02em; }
+        .nav-links { display: flex; gap: 40px; list-style: none; }
+        .nav-links a { color: var(--text-sec); text-decoration: none; font-weight: 500; font-size: 0.95rem; transition: var(--transition); }
+        .nav-links a:hover, .nav-links a.active { color: var(--text-main); }
+        .nav-toggle { display: none; background: none; border: none; color: var(--text-main); font-size: 1.5rem; cursor: pointer; }
+
+        /* Sections General */
+        .section { padding: 120px 0; position: relative; }
+        
+        /* Pages/Views handling */
+        .page-view { display: none; animation: fadeIn 0.5s ease-in-out; }
+        .page-view.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* HERO - Home */
+        .hero { min-height: 100vh; display: flex; align-items: center; padding-top: 100px; position: relative; overflow: hidden; }
+        .hero::before {
+            content: ''; position: absolute; top: -20%; right: -10%; width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(32,164,90,0.15) 0%, rgba(7,19,15,0) 70%);
+            border-radius: 50%; filter: blur(60px); z-index: -1;
+        }
+        .hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: center; }
+        .hero-content h1 { font-size: 4.5rem; margin: 24px 0; }
+        .hero-content p { font-size: 1.25rem; color: var(--text-sec); margin-bottom: 40px; max-width: 560px; }
+        .hero-actions { display: flex; gap: 16px; }
+        
+        /* Hero Image - Floating Product */
+        .hero-visual { position: relative; perspective: 1000px; }
+        .product-render {
+            width: 100%; border-radius: var(--radius-lg);
+            animation: float 6s ease-in-out infinite;
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5));
+        }
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-20px); } 100% { transform: translateY(0px); } }
+        
+        .floating-card {
+            position: absolute; background: rgba(255,255,255,0.05); backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1); padding: 12px 20px; border-radius: 100px;
+            font-size: 0.85rem; font-weight: 600; color: var(--emerald); box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .fc-1 { top: 10%; left: -5%; animation: float 5s ease-in-out infinite 0.5s; }
+        .fc-2 { bottom: 20%; right: -5%; animation: float 7s ease-in-out infinite 1s; }
+        .fc-3 { top: 50%; right: -10%; animation: float 6s ease-in-out infinite 0.2s; }
+
+        /* Problem Section */
+        .problem-section { background: var(--bg-darker); text-align: center; border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border); }
+        .problem-heading { font-size: 3rem; margin-bottom: 32px; }
+        .problem-text { font-size: 1.2rem; color: var(--text-sec); max-width: 800px; margin: 0 auto 60px; }
+        .stats-grid { display: flex; justify-content: center; gap: 80px; }
+        .stat-item { display: flex; flex-direction: column; align-items: center; }
+        .stat-num { font-size: 5rem; font-weight: 800; color: var(--emerald); line-height: 1; margin-bottom: 16px; }
+        .stat-label { font-size: 1.25rem; font-weight: 600; letter-spacing: 0.1em; color: var(--text-sec); }
+
+        /* Solution Cards */
+        .solution-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 60px; }
+        .sol-card { position: relative; overflow: hidden; }
+        .sol-label { display: inline-block; padding: 6px 12px; background: rgba(255,255,255,0.1); border-radius: 6px; font-size: 0.8rem; font-weight: 700; margin-bottom: 24px; letter-spacing: 2px; }
+        .sol-card h3 { font-size: 2rem; margin-bottom: 16px; }
+        .sol-card p { color: var(--text-sec); margin-bottom: 32px; font-size: 1.1rem; }
+        .sol-card .icon { font-size: 2.5rem; color: var(--accent); margin-bottom: 24px; }
+
+        /* TECHNOLOGY PAGE */
+        .tech-hero { text-align: center; padding-top: 180px; }
+        .tech-hero h1 { font-size: 4rem; margin-bottom: 24px; }
+        .tech-hero p { font-size: 1.2rem; color: var(--text-sec); max-width: 600px; margin: 0 auto; }
+        
+        .smart-bin-inside { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; margin-top: 80px; }
+        .xray-container { position: relative; background: var(--bg-darker); border-radius: var(--radius-lg); padding: 40px; border: 1px solid var(--glass-border); box-shadow: inset 0 0 100px rgba(32,164,90,0.05); }
+        .xray-img { width: 100%; border-radius: var(--radius-md); }
+        .tech-cards { display: flex; flex-direction: column; gap: 24px; }
+        .t-card { background: var(--glass-bg); padding: 24px; border-radius: var(--radius-md); border: 1px solid var(--glass-border); transition: var(--transition); }
+        .t-card:hover { border-color: var(--primary); transform: translateX(10px); }
+        .t-card h4 { color: var(--emerald); margin-bottom: 8px; font-size: 1.2rem; }
+        .t-card p { color: var(--text-sec); font-size: 0.95rem; }
+
+        /* Process Timeline */
+        .process-flow { margin-top: 100px; }
+        .timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 60px; }
+        .timeline-step { position: relative; padding: 32px 24px; background: rgba(255,255,255,0.02); border: 1px solid var(--glass-border); border-radius: var(--radius-md); }
+        .step-num { font-size: 3rem; font-weight: 800; color: rgba(255,255,255,0.05); position: absolute; top: 16px; right: 24px; }
+        .timeline-step h4 { font-size: 1.25rem; margin-bottom: 12px; color: var(--text-main); }
+        .timeline-step p { color: var(--text-sec); font-size: 0.9rem; }
+        .timeline-step .temp { display: inline-block; margin-top: 12px; color: #ef4444; font-weight: 600; font-size: 0.85rem; padding: 4px 12px; background: rgba(239,68,68,0.1); border-radius: 100px; }
+
+        /* Logistics */
+        .logistics-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 60px; align-items: center; margin-top: 60px; }
+        .map-card { border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--glass-border); }
+        .map-card img { width: 100%; display: block; filter: brightness(0.8) contrast(1.2); }
+        .logistics-points { display: flex; flex-direction: column; gap: 32px; }
+        .l-point { display: flex; gap: 20px; }
+        .l-point .num { width: 40px; height: 40px; border-radius: 50%; background: rgba(32,164,90,0.1); color: var(--emerald); display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
+        .l-point h4 { margin-bottom: 8px; font-size: 1.2rem; }
+
+        /* ESG PAGE */
+        .impact-dashboard { background: var(--bg-darker); border-radius: var(--radius-lg); padding: 60px; border: 1px solid var(--glass-border); margin-top: 60px; text-align: center; }
+        .impact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 40px; }
+        .impact-counter { font-size: 4rem; font-weight: 800; color: var(--emerald); line-height: 1; margin-bottom: 16px; }
+        
+        .story-section { margin-top: 120px; text-align: center; max-width: 800px; margin-left: auto; margin-right: auto; }
+        .story-text { font-size: 1.25rem; color: var(--text-sec); line-height: 1.8; margin-top: 40px; text-align: left; }
+        .story-text p { margin-bottom: 24px; }
+
+        .product-showcase { margin-top: 120px; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .prod-image { border-radius: var(--radius-lg); border: 1px solid var(--glass-border); overflow: hidden; position: relative; }
+        .prod-image img { width: 100%; display: block; }
+        .prod-image::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 0 50px rgba(0,0,0,0.5); pointer-events: none; }
+        
+        /* PARTNERSHIP PAGE */
+        .partnership-form { max-width: 600px; margin: 60px auto 0; }
+        .form-group { margin-bottom: 24px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 500; font-size: 0.95rem; color: var(--text-sec); }
+        .form-control { width: 100%; padding: 16px 20px; background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); border-radius: var(--radius-md); color: white; font-family: inherit; font-size: 1rem; transition: var(--transition); }
+        .form-control:focus { outline: none; border-color: var(--primary); background: rgba(32,164,90,0.05); }
+        
+        /* Footer */
+        .footer { border-top: 1px solid var(--glass-border); padding: 80px 0 40px; margin-top: 100px; background: var(--bg-darker); }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+        .f-logo img { height: 40px; border-radius: 8px; margin-bottom: 24px; }
+        .f-text { color: var(--text-sec); font-size: 0.95rem; margin-bottom: 24px; max-width: 300px; }
+        .f-links h4 { margin-bottom: 24px; color: var(--text-main); font-size: 1.1rem; }
+        .f-links ul { list-style: none; }
+        .f-links li { margin-bottom: 16px; }
+        .f-links a { color: var(--text-sec); text-decoration: none; transition: var(--transition); }
+        .f-links a:hover { color: var(--emerald); }
+        .footer-bottom { border-top: 1px solid var(--glass-border); padding-top: 32px; display: flex; justify-content: space-between; align-items: center; color: var(--text-sec); font-size: 0.9rem; }
+
+        /* Animations Utils */
+        .reveal { opacity: 0; transform: translateY(40px); transition: 0.8s all ease-in-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-grid, .smart-bin-inside, .logistics-grid, .product-showcase { grid-template-columns: 1fr; }
+            .hero-content { text-align: center; }
+            .hero-content p { margin: 0 auto 40px; }
+            .hero-actions { justify-content: center; }
+            .timeline { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 3rem; }
+            .stats-grid, .solution-grid, .impact-grid { grid-template-columns: 1fr; gap: 40px; }
+            .timeline { grid-template-columns: 1fr; }
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--bg-darker); padding: 24px; flex-direction: column; text-align: center; border-bottom: 1px solid var(--glass-border); }
+            .nav-links.active { display: flex; }
+            .nav-toggle { display: block; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="nav-logo" onclick="switchPage('home')">
+                <img src="WhatsApp Image 2026-08-30 at 11.15.43.jpeg" alt="Pads To Plus Logo">
+                <span>PADS-TO-PLUS</span>
+            </a>
+            <button class="nav-toggle" id="navToggle"><i class="fa-solid fa-bars"></i></button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" class="nav-item active" onclick="switchPage('home')">Home</a></li>
+                <li><a href="#" class="nav-item" onclick="switchPage('tech')">Technology</a></li>
+                <li><a href="#" class="nav-item" onclick="switchPage('esg')">ESG & Sustainability</a></li>
+                <li><a href="#" class="nav-item" onclick="switchPage('partnership')">Partnership</a></li>
+                <li><a href="#" class="btn btn-primary" style="padding: 10px 24px;" onclick="switchPage('partnership')">Mulai Bermitra</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main>
+        
+        <!-- ==================== HOME PAGE ==================== -->
+        <div id="view-home" class="page-view active">
+            <!-- Hero -->
+            <section class="hero container">
+                <div class="hero-grid">
+                    <div class="hero-content reveal">
+                        <div class="badge">SMART SANITATION × CIRCULAR ECONOMY × ESG</div>
+                        <h1>Mengubah Limbah Sanitasi Menjadi <span class="text-gradient">Nutrisi Bumi.</span></h1>
+                        <p>Platform circular economy yang menggabungkan Smart Bin berbasis IoT, pengolahan limbah sanitasi, dan pemulihan tanah melalui pupuk organik Re-Bloom.</p>
+                        <div class="hero-actions">
+                            <a href="#APP_DOWNLOAD_URL" class="btn btn-primary"><i class="fa-brands fa-google-play"></i> Download Aplikasi</a>
+                            <a href="#" class="btn btn-secondary" onclick="switchPage('partnership')">Mulai Bermitra (B2B)</a>
+                        </div>
+                    </div>
+                    <div class="hero-visual reveal">
+                        <div class="fc-1 floating-card"><i class="fa-solid fa-hand-sparkles"></i> TOUCHLESS</div>
+                        <div class="fc-2 floating-card"><i class="fa-solid fa-wind"></i> ODOR CONTROL</div>
+                        <div class="fc-3 floating-card"><i class="fa-solid fa-wifi"></i> IoT MONITORING</div>
+                        <img src="WhatsApp Image 2026-08-30 at 02.44.38.jpeg" alt="Smart Bin Render" class="product-render">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Shocking Truth -->
+            <section class="section problem-section reveal">
+                <div class="container">
+                    <h2 class="problem-heading">The Problem Is Bigger Than It Looks.</h2>
+                    <p class="problem-text">Setiap hari, 26 Ton sampah pembalut sekali pakai mengotori TPA Indonesia dan butuh 800 tahun untuk terurai. Kami hadir untuk mengurai paksa masalah itu.</p>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-num">26 TON</div>
+                            <div class="stat-label">/ DAY IN LANDFILLS</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-num">800</div>
+                            <div class="stat-label">YEARS TO DECOMPOSE</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sektor Solusi -->
+            <section class="section container reveal">
+                <div class="text-center" style="text-align: center; max-width: 600px; margin: 0 auto;">
+                    <div class="badge">EKOSISTEM KAMI</div>
+                    <h2 style="font-size: 3rem; margin: 16px 0;">Dari Hulu ke Hilir.</h2>
+                    <p style="color: var(--text-sec); font-size: 1.1rem;">Kami tidak hanya mengelola limbah. Kami membangun ekosistem agar limbah sanitasi kembali memiliki nilai.</p>
+                </div>
+                
+                <div class="solution-grid">
+                    <div class="glass-card sol-card">
+                        <div class="sol-label">HULU</div>
+                        <div class="icon"><i class="fa-solid fa-microchip"></i></div>
+                        <h3>Bagi Korporasi & Kampus</h3>
+                        <p>Layanan sewa Smart Bin IoT touchless kedap bau untuk pengelolaan limbah sanitasi yang lebih higienis dan mendukung pemenuhan sertifikasi ESG.</p>
+                        <a href="#" class="btn btn-secondary" onclick="switchPage('tech')">Lihat Teknologi <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                    <div class="glass-card sol-card">
+                        <div class="sol-label" style="background: rgba(32,164,90,0.1); color: var(--emerald);">HILIR</div>
+                        <div class="icon"><i class="fa-solid fa-seedling"></i></div>
+                        <h3>Bagi Sektor Pertanian</h3>
+                        <p>Distribusi Pupuk Organik Padat Premium 'Re-Bloom' untuk membantu memulihkan kualitas tanah agraris Nusantara.</p>
+                        <a href="#" class="btn btn-secondary" onclick="switchPage('esg')">Lihat Dampak <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== TECHNOLOGY PAGE ==================== -->
+        <div id="view-tech" class="page-view">
+            <section class="tech-hero container reveal">
+                <div class="badge">HARDWARE & SYSTEM</div>
+                <h1 class="text-gradient">Technology Built for Circularity.</h1>
+                <p>Teknologi IoT menghubungkan titik pengumpulan limbah dengan proses pengolahan di hilir secara seamless dan terukur.</p>
+            </section>
+
+            <section class="section container reveal">
+                <div>
+                    <h2>Smart Bin Inside</h2>
+                    <p style="color: var(--text-sec);">Bagaimana teknologi kami memantau dan mengelola limbah sanitasi dari titik pengumpulan?</p>
+                </div>
+                <div class="smart-bin-inside">
+                    <div class="xray-container">
+                        <img src="WhatsApp Image 2026-08-30 at 02.44.39.jpeg" alt="Smart Bin X-Ray" class="xray-img">
+                    </div>
+                    <div class="tech-cards">
+                        <div class="t-card">
+                            <h4><i class="fa-solid fa-wave-square"></i> Ultrasonic Volume Sensor</h4>
+                            <p>Sensor ultrasonik digunakan untuk melacak volume limbah di dalam Smart Bin secara presisi.</p>
+                        </div>
+                        <div class="t-card">
+                            <h4><i class="fa-solid fa-weight-scale"></i> Load Cell</h4>
+                            <p>Load cell digunakan untuk memantau berat limbah secara otomatis.</p>
+                        </div>
+                        <div class="t-card">
+                            <h4><i class="fa-brands fa-bluetooth"></i> ESP32</h4>
+                            <p>ESP32 menjadi pusat kontrol perangkat dan komunikasi sistem IoT menuju dashboard terpusat.</p>
+                        </div>
+                        <div class="t-card">
+                            <h4><i class="fa-solid fa-fan"></i> Air Purification / Filtration</h4>
+                            <p>Sistem filtrasi dengan filter fan motor menarik udara melewati matriks karbon volume tinggi dan double airtight silicone seal.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section container process-flow reveal">
+                <h2 style="text-align: center; font-size: 2.5rem;">From Collection to Circular Material</h2>
+                <div class="timeline">
+                    <div class="timeline-step">
+                        <div class="step-num">01</div>
+                        <h4>Collection via IoT</h4>
+                        <p>Limbah dikumpulkan melalui Smart Bin berbasis IoT dari lokasi mitra.</p>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="step-num">02</div>
+                        <h4>Thermal Sterilization</h4>
+                        <p>Limbah menjalani proses thermal sterilization.</p>
+                        <span class="temp"><i class="fa-solid fa-fire"></i> 120°C</span>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="step-num">03</div>
+                        <h4>Al Chemo-Decolorization</h4>
+                        <p>Material menjalani proses dekolorisasi kimia untuk pengolahan lebih lanjut.</p>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="step-num">04</div>
+                        <h4>Density Separation</h4>
+                        <p>Material dipisahkan berdasarkan karakteristik densitasnya untuk menghasilkan fraksi yang sesuai.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section container reveal" style="padding-top: 40px;">
+                <div class="badge">END-TO-END FLOW</div>
+                <h2 style="font-size: 2.5rem; margin: 16px 0;">Smart Collection & Logistics</h2>
+                <p style="color: var(--text-sec); max-width: 600px;">Pengelolaan limbah tidak berhenti di tempat sampah. Sistem kami terhubung dengan alur pengangkutan menuju fasilitas pengolahan.</p>
+                
+                <div class="logistics-grid">
+                    <div class="map-card glass-card" style="padding: 0;">
+                        <img src="WhatsApp Image 2026-08-30 at 02.44.40 (2).jpg" alt="Waste transportation route">
+                    </div>
+                    <div class="logistics-points">
+                        <div class="l-point">
+                            <div class="num">1</div>
+                            <div>
+                                <h4>Collection Point</h4>
+                                <p style="color: var(--text-sec); font-size: 0.9rem;">Pengambilan higienis menggunakan troli tertutup khusus.</p>
+                            </div>
+                        </div>
+                        <div class="l-point">
+                            <div class="num">2</div>
+                            <div>
+                                <h4>Secure Transportation</h4>
+                                <p style="color: var(--text-sec); font-size: 0.9rem;">Pemuatan ke mobil boks kustom melalui rute optimal.</p>
+                            </div>
+                        </div>
+                        <div class="l-point">
+                            <div class="num">3</div>
+                            <div>
+                                <h4>Micro Factory</h4>
+                                <p style="color: var(--text-sec); font-size: 0.9rem;">Tiba di fasilitas pengolahan ramah lingkungan.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== ESG & SUSTAINABILITY PAGE ==================== -->
+        <div id="view-esg" class="page-view">
+            <section class="tech-hero container reveal">
+                <div class="badge">ENVIRONMENTAL IMPACT</div>
+                <h1 class="text-gradient">Turning Waste Impact<br>Into Earth Impact.</h1>
+                <p>Dari pengelolaan limbah sanitasi hingga pemulihan tanah pertanian.</p>
+            </section>
+
+            <section class="container reveal">
+                <div class="impact-dashboard glass-card">
+                    <div class="badge" style="margin-bottom: 24px;">REAL-TIME SIMULATION</div>
+                    <h2>Environmental Impact</h2>
+                    <p style="color: var(--text-sec); font-size: 0.9rem;">(Data Simulasi / Prototype)</p>
+                    
+                    <div class="impact-grid">
+                        <div>
+                            <div class="impact-counter" data-target="5230">0</div>
+                            <div style="font-size: 1.1rem; font-weight: 500; color: var(--text-main);">Kg Sampah Plastik Pembalut<br>Diselamatkan dari TPA</div>
+                        </div>
+                        <div>
+                            <div class="impact-counter" data-target="3400">0</div>
+                            <div style="font-size: 1.1rem; font-weight: 500; color: var(--text-main);">Kg Pupuk Organik Re-Bloom<br>Didistribusikan</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section container story-section reveal">
+                <h2 style="font-size: 3rem;">Dari Kota untuk Nusantara.</h2>
+                <h3 style="color: var(--emerald); font-weight: 500; margin-top: 16px;">Komitmen Kami Memulihkan Tanah Pertanian.</h3>
+                <div class="story-text">
+                    <p>Tanah pertanian di Minahasa, Sulawesi Utara, mulai menghadapi keresahan yang tidak selalu terlihat dari kota: kejenuhan lahan akibat penggunaan pupuk kimia secara terus-menerus.</p>
+                    <p>Di tengah kebutuhan untuk menjaga produktivitas pertanian, kami melihat peluang untuk menghadirkan pendekatan yang berbeda.</p>
+                    <p>Melalui Re-Bloom, selulosa dan material organik hasil pengolahan kami diarahkan untuk menjadi sumber karbon organik yang bernilai bagi tanah.</p>
+                    <p>Dari limbah yang sebelumnya berakhir di TPA, kami ingin menciptakan siklus baru — dari kota, kembali ke bumi, dan akhirnya kembali kepada petani.</p>
+                </div>
+            </section>
+
+            <section class="section container product-showcase reveal">
+                <div>
+                    <div class="badge" style="margin-bottom: 16px;">FROM URBAN WASTE TO SOIL HEALTH</div>
+                    <h2 style="font-size: 3.5rem; margin-bottom: 8px;">Re-Bloom</h2>
+                    <h3 style="color: var(--emerald); margin-bottom: 24px;">Pupuk Organik Padat Premium</h3>
+                    <p style="color: var(--text-sec); font-size: 1.2rem;">Produk hilir PADS-TO-PLUS yang membawa kembali nilai material organik ke sektor pertanian.</p>
+                </div>
+                <div class="prod-image">
+                    <img src="WhatsApp Image 2026-08-30 at 02.44.40.jpg" alt="Re-Bloom Fertilizer">
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== PARTNERSHIP PAGE ==================== -->
+        <div id="view-partnership" class="page-view">
+            <section class="tech-hero container reveal" style="padding-top: 140px; padding-bottom: 40px;">
+                <div class="badge">B2B SOLUTION</div>
+                <h1 class="text-gradient">Let's Build a Cleaner<br>Facility Together.</h1>
+                <p>Bermitra dengan PADS-TO-PLUS untuk menghadirkan pengelolaan limbah sanitasi yang lebih modern, higienis, dan mendukung agenda ESG.</p>
+            </section>
+
+            <section class="container reveal">
+                <div class="glass-card partnership-form">
+                    <h3 style="margin-bottom: 32px; text-align: center; font-size: 1.5rem;">Formulir Kemitraan Gedung / Kampus</h3>
+                    
+                    <div id="formSuccess" style="display: none; text-align: center; padding: 40px 20px;">
+                        <i class="fa-solid fa-circle-check" style="font-size: 4rem; color: var(--emerald); margin-bottom: 16px;"></i>
+                        <h4>Terima Kasih!</h4>
+                        <p style="color: var(--text-sec); margin-top: 8px;">Pengajuan kemitraan Anda telah kami terima. Tim PADS-TO-PLUS akan segera menghubungi Anda.</p>
+                        <button class="btn btn-secondary" style="margin-top: 24px;" onclick="resetForm()">Kirim Ulang</button>
+                    </div>
+
+                    <form id="partnerForm" onsubmit="submitForm(event)">
+                        <div class="form-group">
+                            <label for="instName">Nama Institusi / Perusahaan *</label>
+                            <input type="text" id="instName" class="form-control" required placeholder="PT Contoh Cemerlang / Kampus Sudirman">
+                        </div>
+                        <div class="form-group">
+                            <label for="toiletCount">Jumlah Toilet (Estimasi) *</label>
+                            <input type="number" id="toiletCount" class="form-control" required placeholder="Misal: 15">
+                        </div>
+                        <div class="form-group">
+                            <label for="location">Lokasi / Kota *</label>
+                            <input type="text" id="location" class="form-control" required placeholder="Misal: Jakarta Pusat">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Nomor HP / WhatsApp *</label>
+                            <input type="tel" id="phone" class="form-control" required placeholder="08xxxxxxxxxx" pattern="[0-9]+">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Institusi (Opsional)</label>
+                            <input type="email" id="email" class="form-control" placeholder="nama@institusi.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Pesan / Kebutuhan (Opsional)</label>
+                            <textarea id="message" class="form-control" rows="3" placeholder="Jelaskan kebutuhan spesifik Anda..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Ajukan Kemitraan <i class="fa-solid fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="#" class="f-logo">
+                        <img src="WhatsApp Image 2026-08-30 at 11.15.43.jpeg" alt="Logo">
+                    </a>
+                    <p class="f-text">Kelompok 08<br>SPARK 2026</p>
+                    <p class="f-text">Mengubah limbah sanitasi menjadi sumber daya bernilai bagi lingkungan dan masa depan.</p>
+                </div>
+                <div class="f-links">
+                    <h4>Navigasi</h4>
+                    <ul>
+                        <li><a href="#" onclick="switchPage('home')">Home</a></li>
+                        <li><a href="#" onclick="switchPage('tech')">Technology</a></li>
+                        <li><a href="#" onclick="switchPage('esg')">ESG & Sustainability</a></li>
+                        <li><a href="#" onclick="switchPage('partnership')">Partnership</a></li>
+                    </ul>
+                </div>
+                <div class="f-links">
+                    <h4>Kontak</h4>
+                    <ul>
+                        <li><a href="mailto:collaboration@padstoplus.id"><i class="fa-regular fa-envelope"></i> collaboration@padstoplus.id</a></li>
+                        <li><a href="mailto:padstoplus@gmail.com"><i class="fa-solid fa-envelope"></i> padstoplus@gmail.com</a></li>
+                        <li><a href="#LINKEDIN_URL" target="_blank"><i class="fa-brands fa-linkedin"></i> LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 PADS-TO-PLUS. All rights reserved.</p>
+                <p>Designed for Sustainability.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // SPA Routing Logic
+        function switchPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-view').forEach(page => {
+                page.classList.remove('active');
+            });
+            // Show targeted page
+            document.getElementById('view-' + pageId).classList.add('active');
+            
+            // Update Active Nav Link
+            document.querySelectorAll('.nav-item').forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('onclick').includes(pageId)) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Close mobile menu if open
+            document.getElementById('navLinks').classList.remove('active');
+            
+            // Scroll to top
+            window.scrollTo({top: 0, behavior: 'smooth'});
+
+            // Re-trigger animations
+            setTimeout(revealElements, 100);
+            
+            // Trigger counters if ESG page
+            if(pageId === 'esg') {
+                setTimeout(runCounters, 500);
+            }
+        }
+
+        // Mobile Menu Toggle
+        document.getElementById('navToggle').addEventListener('click', function() {
+            document.getElementById('navLinks').classList.toggle('active');
+        });
+
+        // Sticky Navbar
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                document.getElementById('navbar').classList.add('scrolled');
+            } else {
+                document.getElementById('navbar').classList.remove('scrolled');
+            }
+            revealElements();
+        });
+
+        // Scroll Reveal Animation
+        function revealElements() {
+            var reveals = document.querySelectorAll('.reveal');
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+        
+        // Counter Animation (ESG Page)
+        function runCounters() {
+            const counters = document.querySelectorAll('.impact-counter');
+            const speed = 200; // The lower the slower
+
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const updateCount = () => {
+                    const count = +counter.innerText.replace(/,/g, '');
+                    const inc = target / speed;
+
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc).toLocaleString('id-ID');
+                        setTimeout(updateCount, 15);
+                    } else {
+                        counter.innerText = target.toLocaleString('id-ID');
+                    }
+                };
+                counter.innerText = '0';
+                updateCount();
+            });
+        }
+
+        // Form Handling
+        function submitForm(e) {
+            e.preventDefault();
+            document.getElementById('partnerForm').style.display = 'none';
+            document.getElementById('formSuccess').style.display = 'block';
+            // Here you would normally send the data to a backend via fetch/XHR
+        }
+
+        function resetForm() {
+            document.getElementById('partnerForm').reset();
+            document.getElementById('partnerForm').style.display = 'block';
+            document.getElementById('formSuccess').style.display = 'none';
+        }
+
+        // Initialize reveal on load
+        window.addEventListener('load', revealElements);
+    </script>
+</body>
+</html>
